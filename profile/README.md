@@ -1,10 +1,8 @@
 <p align="center">
   <a href="https://opscrew.dev">
-    <img src="https://raw.githubusercontent.com/opscrew-hub/opscrew/main/.github/assets/opscrew-architecture.jpg" alt="OpsCrew — Open-source AI DevOps CLI and MCP server deploying GitHub, GitLab, Gitea, and Forgejo repos to Hetzner, DigitalOcean, AWS, GCP, Azure, or your own VPS with OpenTofu, Docker, Caddy, and zero downtime" width="100%">
+<img width="1280" height="440" alt="opscrew-org-hero" src="https://github.com/user-attachments/assets/1e7224e5-6081-470e-8bce-05b00fe12afc" />
   </a>
 </p>
-<img width="1280" height="440" alt="opscrew-org-hero" src="https://github.com/user-attachments/assets/1e7224e5-6081-470e-8bce-05b00fe12afc" />
-
 
 
 # OpsCrew — Open-Source AI DevOps CLI & MCP Server
