@@ -82,11 +82,21 @@ codex plugin add opscrew@opscrew
 
 ## Security by Default — Transparent, Auditable & Built for Teams
 
+Security in OpsCrew isn't a paid enterprise add-on. Every secret scanner, server hardening audit, and security report runs **free**, requires **no AI key**, and commits **plain, inspectable files** directly into your Git repository—whether you're shipping a solo side project, scaling a startup, or handing off production infrastructure to an agency client.
+
+### 1. Pre-Deploy Governance: Secret Scanning & Plan-Hash Approval
+
+Before a single server is provisioned, `npx opscrew scan` checks your repository for leaked API keys, hardcoded credentials, and exposed Supabase or Firebase configurations. No plaintext secret is ever written into plans, logs, pull requests, or AI prompts—and every OpenTofu or MCP action stops for explicit **human approval tied to the exact plan hash**.
+
 <p align="center">
   <a href="https://docs.opscrew.dev/security/">
     <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-1-predeploy.svg" alt="OpsCrew Security Stage 1: Free Pre-Deploy Secret Scanner, Zero Plaintext Secret Leakage, and Human Approval by Plan Hash" width="100%">
   </a>
 </p>
+
+### 2. Edge, Host & Private Networking: Hardened Servers with Zero Public SSH
+
+When OpsCrew provisions or hardens a server (`npx opscrew secure`), it locks down every layer from the edge inward: Cloudflare origin protection with strict TLS 1.3 and CAA verification, key-only SSH on a dedicated `deploy` user, strict host firewall rules with `fail2ban`, and a **WireGuard private network** that lets you close public SSH (port 22) completely while keeping admin dashboards and read-only production database access private.
 
 <p align="center">
   <a href="https://docs.opscrew.dev/private-network/">
@@ -94,13 +104,17 @@ codex plugin add opscrew@opscrew
   </a>
 </p>
 
+### 3. Runtime Supply Chain, SOPS Recovery & Zero-Downtime Rotation
+
+Security continues well past Day 1. Applications run in non-root, pinned containers with SBOM and provenance tracking, internal-only database networks, and instant digest rollbacks (`npx opscrew rollback`). Recovery secrets live in your own Git repo via `secrets.sops.json` encrypted to your personal key, `npx opscrew rotate` swaps credentials with zero downtime, and every repo gets an up-to-date `SECURITY_REPORT.md` and `RUNBOOK.md`.
+
 <p align="center">
   <a href="https://docs.opscrew.dev/credential-rotation/">
     <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-3-lifecycle.svg" alt="OpsCrew Security Stage 3: Container Supply Chain Integrity, SOPS Encrypted Secrets Recovery, and Zero-Downtime Credential Rotation" width="100%">
   </a>
 </p>
 
-Security in OpsCrew isn't a paid enterprise add-on—every secret scanner, hardening audit, and security report runs **free**, requires **no AI key**, and commits **plain, inspectable files** directly into your Git repository.
+### Built for Solo Developers, Startups & Agencies
 
 | Built For | How OpsCrew Protects Your Stack |
 | --- | --- |
@@ -113,7 +127,7 @@ Security in OpsCrew isn't a paid enterprise add-on—every secret scanner, harde
 - **Never mutates infrastructure silently**—every OpenTofu apply and MCP action requires explicit human approval tied to the exact plan hash.
 - **Never holds permanent vendor root access**—run locally, in your own CI, or via version-pinned MCP (`npx -y opscrew@<version> mcp`); your servers keep running unchanged even if you remove OpsCrew.
 
-> Read the full [Security Hardening Guide](https://docs.opscrew.dev/security/), [WireGuard Private Networking](https://docs.opscrew.dev/private-network/), [Cloudflare Origin Protection](https://docs.opscrew.dev/origin-protection/), and [Zero-Downtime Credential Rotation](https://docs.opscrew.dev/credential-rotation/) docs—or run `npx opscrew scan` free in any repo right now.
+> Explore the full [Security Hardening Guide](https://docs.opscrew.dev/security/), [WireGuard Private Networking](https://docs.opscrew.dev/private-network/), [Cloudflare Origin Protection](https://docs.opscrew.dev/origin-protection/), and [Zero-Downtime Credential Rotation](https://docs.opscrew.dev/credential-rotation/) docs—or run `npx opscrew scan` free in any repo right now.
 
 ---
 
