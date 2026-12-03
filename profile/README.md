@@ -84,7 +84,19 @@ codex plugin add opscrew@opscrew
 
 <p align="center">
   <a href="https://docs.opscrew.dev/security/">
-    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-architecture.svg" alt="OpsCrew 5-Layer Defense-in-Depth Security Architecture: Pre-deploy secret scan, plan-hash human approval gate, WireGuard and Cloudflare origin hardening, container supply-chain isolation, and SOPS encrypted recovery with zero-downtime credential rotation" width="100%">
+    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-1-predeploy.svg" alt="OpsCrew Security Stage 1: Free Pre-Deploy Secret Scanner, Zero Plaintext Secret Leakage, and Human Approval by Plan Hash" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://docs.opscrew.dev/private-network/">
+    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-2-network.svg" alt="OpsCrew Security Stage 2: Cloudflare Origin Lock, Hardened Host Firewall and fail2ban, and WireGuard Private Network with Closed Public SSH" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://docs.opscrew.dev/credential-rotation/">
+    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-3-lifecycle.svg" alt="OpsCrew Security Stage 3: Container Supply Chain Integrity, SOPS Encrypted Secrets Recovery, and Zero-Downtime Credential Rotation" width="100%">
   </a>
 </p>
 
