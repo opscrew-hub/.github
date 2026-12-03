@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 310" width="1280" height="310" role="img" aria-label="OpsCrew Security Stage 2: Cloudflare Origin Lock, Hardened Host Firewall and fail2ban, and WireGuard Private Network with Closed Public SSH">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141210"/>
+      <stop offset="55%" stop-color="#181617"/>
+      <stop offset="100%" stop-color="#131110"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="18%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#5EA8FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EA8FF" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#B47CFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#5CE09B" stop-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="dots2" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#F0EBE5" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    @keyframes pulse2 { 0%{transform:scale(1);opacity:0.8} 70%{transform:scale(2.3);opacity:0} 100%{transform:scale(2.3);opacity:0} }
+    .p2 { transform-box: fill-box; transform-origin: center; animation: pulse2 2.2s ease-out infinite; }
+    @keyframes flow2 { to { stroke-dashoffset: -36; } }
+    .f2 { stroke-dasharray: 6 12; animation: flow2 1.3s linear infinite; }
+    @keyframes n1 { 0%,100%{stroke-opacity:0.35} 8%,30%{stroke-opacity:1} 38%{stroke-opacity:0.35} }
+    @keyframes n2 { 0%,30%{stroke-opacity:0.35} 38%,62%{stroke-opacity:1} 70%,100%{stroke-opacity:0.35} }
+    @keyframes n3 { 0%,62%{stroke-opacity:0.35} 70%,95%{stroke-opacity:1} 100%{stroke-opacity:0.35} }
+    .node1 { animation: n1 6s ease-in-out infinite; }
+    .node2 { animation: n2 6s ease-in-out infinite; }
+    .node3 { animation: n3 6s ease-in-out infinite; }
+  </style>
+
+  <rect x="2" y="2" width="1276" height="306" rx="18" fill="url(#bg2)" stroke="url(#border2)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1276" height="306" rx="18" fill="url(#dots2)"/>
+  <rect x="2" y="2" width="1276" height="306" rx="18" fill="url(#glow2)"/>
+
+  <!-- LEFT: Narrative -->
+  <g transform="translate(52, 42)">
+    <rect x="0" y="0" width="318" height="28" rx="14" fill="#162436" stroke="#5EA8FF" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="18" cy="14" r="4" fill="#5EA8FF" class="p2"/>
+    <circle cx="18" cy="14" r="3.5" fill="#5EA8FF"/>
+    <text x="32" y="18" fill="#7CC0FF" font-size="12" font-weight="700" letter-spacing="0.5" class="mono">STAGE 02 · EDGE, HOST &amp; WIREGUARD</text>
+
+    <text x="0" y="76" fill="#F4EFEA" font-size="33" font-weight="800" letter-spacing="-0.6" class="sans">Hardened Edge &amp;</text>
+    <text x="0" y="116" fill="#F4EFEA" font-size="33" font-weight="800" letter-spacing="-0.6" class="sans">Zero Public SSH</text>
+
+    <text x="0" y="154" fill="#B6ADA4" font-size="15.5" class="sans">Lock origin ingress to Cloudflare, enforce TLS 1.3 + CAA,</text>
+    <text x="0" y="178" fill="#B6ADA4" font-size="15.5" class="sans">and move SSH &amp; DB access onto an encrypted WireGuard mesh.</text>
+
+    <rect x="0" y="200" width="496" height="32" rx="8" fill="#1F1B18" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+    <text x="16" y="220" fill="#E8DFD5" font-size="13" font-weight="600" class="mono">$ npx opscrew secure   ·   fail2ban   ·   WireGuard</text>
+  </g>
+
+  <!-- Connector -->
+  <line x1="594" y1="155" x2="638" y2="155" stroke="#5EA8FF" stroke-width="2.2" class="f2"/>
+  <polygon points="636,149 646,155 636,161" fill="#5EA8FF"/>
+
+  <!-- RIGHT: Animated Network Defense Stack -->
+  <g>
+    <rect x="646" y="34" width="588" height="242" rx="14" fill="#181513" stroke="#5EA8FF" stroke-opacity="0.45" stroke-width="1.4"/>
+
+    <!-- Node 1: Cloudflare Origin Protection -->
+    <rect x="670" y="54" width="540" height="58" rx="10" fill="#1E1B18" stroke="#5EA8FF" stroke-width="1.5" class="node1"/>
+    <rect x="686" y="70" width="74" height="24" rx="6" fill="#162436"/>
+    <text x="723" y="86" text-anchor="middle" fill="#7CC0FF" font-size="11.5" font-weight="700" class="mono">EDGE</text>
+    <text x="774" y="79" fill="#F4EFEA" font-size="15" font-weight="700" class="sans">Cloudflare Origin Lock &amp; Strict TLS</text>
+    <text x="774" y="99" fill="#9E958C" font-size="12.5" class="mono">Only zone traffic allowed · /.env probes blocked · CAA</text>
+
+    <!-- Node 2: Host Hardening -->
+    <rect x="670" y="126" width="540" height="58" rx="10" fill="#1E1B18" stroke="#B47CFF" stroke-width="1.5" class="node2"/>
+    <rect x="686" y="142" width="74" height="24" rx="6" fill="#251C33"/>
+    <text x="723" y="158" text-anchor="middle" fill="#C69BFF" font-size="11.5" font-weight="700" class="mono">HOST</text>
+    <text x="774" y="151" fill="#F4EFEA" font-size="15" font-weight="700" class="sans">Firewall, Key-Only SSH &amp; fail2ban</text>
+    <text x="774" y="171" fill="#9E958C" font-size="12.5" class="mono">Dedicated deploy user · auto OS security updates</text>
+
+    <!-- Node 3: WireGuard Private Mesh -->
+    <rect x="670" y="198" width="540" height="58" rx="10" fill="#1E1B18" stroke="#5CE09B" stroke-width="1.5" class="node3"/>
+    <rect x="686" y="214" width="74" height="24" rx="6" fill="#15291F"/>
+    <text x="723" y="230" text-anchor="middle" fill="#5CE09B" font-size="11.5" font-weight="700" class="mono">MESH</text>
+    <text x="774" y="223" fill="#F4EFEA" font-size="15" font-weight="700" class="sans">WireGuard Private Network</text>
+    <text x="774" y="243" fill="#5CE09B" font-size="12.5" class="mono">Public port 22 CLOSED · read-only DB over WireGuard</text>
+  </g>
+</svg>
