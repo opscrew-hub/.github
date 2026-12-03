@@ -19,6 +19,9 @@
 
 No control-plane server to babysit. No vendor lock-in. Every infrastructure change is approved by its exact plan hash before anything is provisioned.
 
+> [!TIP]
+> **Prefer a visual workflow?** You can [**create a free account on opscrew.dev**](https://opscrew.dev/) and try the **OpsCrew Web Dashboard** right in your browser—connect a repo, preview priced cloud architectures, and run free security scans with no credit card required.
+
 ---
 
 ## Get Started in 30 Seconds
