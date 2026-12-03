@@ -80,6 +80,35 @@ codex plugin add opscrew@opscrew
 
 ---
 
+## Security by Default — Transparent, Auditable & Built for Teams
+
+<p align="center">
+  <a href="https://docs.opscrew.dev/security/">
+    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-architecture.svg" alt="OpsCrew 5-Layer Defense-in-Depth Security Architecture: Pre-deploy secret scan, plan-hash human approval gate, WireGuard and Cloudflare origin hardening, container supply-chain isolation, and SOPS encrypted recovery with zero-downtime credential rotation" width="100%">
+  </a>
+</p>
+
+Security in OpsCrew isn't a paid enterprise add-on—every secret scanner, hardening audit, and security report runs **free**, requires **no AI key**, and commits **plain, inspectable files** directly into your Git repository.
+
+| Built For | How OpsCrew Protects Your Stack |
+| --- | --- |
+| **Solo Developers** | Catch leaked API keys and exposed Supabase/Firebase configs before deploy (
+px opscrew scan), harden SSH/firewall/ail2ban/TLS automatically (
+px opscrew secure), and restore secrets anytime from your own encrypted secrets.sops.json. |
+| **Startups** | Stop accidental production drift with **human approval by plan hash**, close public SSH port 22 behind a **WireGuard private network** (with read-only DB access), track SBOM & image provenance, and rotate credentials with zero downtime (
+px opscrew rotate). |
+| **Agencies & Client Teams** | Hand over clean, client-owned infrastructure—every repository includes its own OpenTofu HCL, SECURITY_REPORT.md, and RUNBOOK.md with per-app container isolation, **zero shared control-plane blast radius**, and zero OpsCrew lock-in. |
+
+### Radical Transparency: What OpsCrew Never Does
+- **Never stores plaintext secrets** in plans, AI prompts, logs (opscrew logs masks secrets automatically), pull requests, or Git.
+- **Never mutates infrastructure silently**—every OpenTofu apply and MCP action requires explicit human approval tied to the exact plan hash.
+- **Never holds permanent vendor root access**—run locally, in your own CI, or via version-pinned MCP (
+px -y opscrew@<version> mcp); your servers keep running unchanged even if you remove OpsCrew.
+
+> Read the full [Security Hardening Guide](https://docs.opscrew.dev/security/), [WireGuard Private Networking](https://docs.opscrew.dev/private-network/), [Cloudflare Origin Protection](https://docs.opscrew.dev/origin-protection/), and [Zero-Downtime Credential Rotation](https://docs.opscrew.dev/credential-rotation/) docs—or run 
+px opscrew scan free in any repo right now.
+
+---
 ## Explore OpsCrew
 
 - **Main Repository:** [opscrew-hub/opscrew](https://github.com/opscrew-hub/opscrew) — Open-source CLI, MCP server, and plugins (Apache-2.0)
