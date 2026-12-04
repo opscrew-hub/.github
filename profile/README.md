@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://opscrew.dev">
-<img width="1280" height="440" alt="opscrew-org-hero" src="https://github.com/user-attachments/assets/1e7224e5-6081-470e-8bce-05b00fe12afc" />
+<img width="100%" alt="OpsCrew: deploy any Git repository to a hardened server you own. Open source CLI, MCP server and AI plugins." src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-welcome.png" />
   </a>
 </p>
 
