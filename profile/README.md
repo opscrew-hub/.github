@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://opscrew.dev">
-<img width="100%" alt="OpsCrew: deploy any Git repository to a hardened server you own. Open source CLI, MCP server and AI plugins." src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-welcome.png" />
+  <a href="https://app.opscrew.dev/start?plan=free">
+<img width="100%" alt="OpsCrew: deploy and run your apps from one dashboard. Approvals, alerts, drift and cloud spend for every project. Start free: the Free plan covers one app, with no card." src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-welcome.png" />
   </a>
 </p>
 
