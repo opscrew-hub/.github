@@ -80,31 +80,13 @@ Security in OpsCrew is not a paid add-on. The secret scanner, the hardening audi
 
 Before any server exists, `npx opscrew scan` checks your repository for leaked API keys, hard-coded credentials and exposed Supabase or Firebase configuration. Secrets never appear in plain text in plans, logs, pull requests or AI prompts, and every OpenTofu or MCP change stops until a person approves the exact plan, by its hash.
 
-<p align="center">
-  <a href="https://docs.opscrew.dev/security/">
-    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-1-predeploy.svg" alt="OpsCrew security, stage 1: a free secret scanner before deploying, no secret in plain text, and a person's approval by plan hash" width="100%">
-  </a>
-</p>
-
 ### 2. Edge, server and private network: no public SSH
 
 When OpsCrew provisions or hardens a server (`npx opscrew secure`), it closes it layer by layer: Cloudflare origin protection with TLS and CAA, key-only SSH for a dedicated `deploy` user, a strict host firewall with `fail2ban`, and a WireGuard private network. That network lets you close public SSH (port 22) entirely while dashboards and read-only access to the production database stay private.
 
-<p align="center">
-  <a href="https://docs.opscrew.dev/private-network/">
-    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-2-network.svg" alt="OpsCrew security, stage 2: Cloudflare origin lock, a hardened host firewall with fail2ban, and a WireGuard private network with public SSH closed" width="100%">
-  </a>
-</p>
-
 ### 3. Running: supply chain, recovery and credential rotation
 
 Apps run in non-root, pinned containers with SBOM and provenance, on database networks that stay internal, and `npx opscrew rollback` returns to the previous image by digest. Your repository keeps an encrypted recovery copy of the secrets in `secrets.sops.json`, encrypted to your own key. `npx opscrew rotate` changes credentials, and every repository has a current `SECURITY_REPORT.md` and `RUNBOOK.md`.
-
-<p align="center">
-  <a href="https://docs.opscrew.dev/credential-rotation/">
-    <img src="https://raw.githubusercontent.com/opscrew-hub/.github/main/profile/opscrew-security-3-lifecycle.svg" alt="OpsCrew security, stage 3: container supply chain integrity, an encrypted SOPS recovery copy of secrets, and credential rotation" width="100%">
-  </a>
-</p>
 
 ### Who it's for
 
