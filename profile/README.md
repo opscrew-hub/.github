@@ -15,7 +15,7 @@
   <a href="https://opscrew.dev/blog/"><img src="https://img.shields.io/badge/guides-opscrew.dev%2Fblog-informational" alt="OpsCrew Engineering Blog"></a>
 </p>
 
-OpsCrew deploys a repository on GitHub, GitLab, Gitea or Forgejo to a hardened production environment with zero downtime, on your own cloud account or VPS. Everything it creates is a plain file committed to your repository: OpenTofu or Terraform, Docker Compose, Caddy or nginx, and the CI/CD workflows.
+OpsCrew deploys a repository on GitHub, GitLab, Bitbucket, Azure DevOps, Gitea or Forgejo to a hardened production environment with zero downtime, on your own cloud account or VPS. Everything it creates is a plain file committed to your repository: OpenTofu or Terraform, Docker Compose, Caddy or nginx, and the CI/CD workflows.
 
 There's no control-plane server to look after, and nothing locks you in. Every change to your infrastructure waits for your approval of its exact plan, identified by the plan's hash.
 
@@ -38,7 +38,7 @@ npx opscrew init && npx opscrew analyze && npx opscrew interview
 npx opscrew mcp install
 ```
 
-In Claude Code or OpenAI Codex, install the plugin, which adds OpsCrew's workflow skills and its MCP tools:
+In Claude Code, OpenAI Codex or Google Antigravity, install the plugin, which adds OpsCrew's workflow skills and its MCP tools:
 
 ```bash
 # Claude Code
@@ -48,17 +48,20 @@ In Claude Code or OpenAI Codex, install the plugin, which adds OpsCrew's workflo
 # OpenAI Codex (CLI & ChatGPT Desktop)
 codex plugin marketplace add opscrew-hub/opscrew
 codex plugin add opscrew@opscrew
+
+# Google Antigravity
+# See https://docs.opscrew.dev/antigravity-plugin/
 ```
 
 ## What OpsCrew automates
 
 | Area | What you get |
 | --- | --- |
-| Clouds and other targets | Cloud server providers, built in: [Hetzner](https://docs.opscrew.dev/hetzner/), [DigitalOcean](https://docs.opscrew.dev/digitalocean/), [Contabo](https://docs.opscrew.dev/contabo/), [OVHcloud](https://docs.opscrew.dev/ovhcloud/), [Kamatera](https://docs.opscrew.dev/kamatera/), Linode and Vultr. Official plugins for [AWS](https://docs.opscrew.dev/aws/), [Google Cloud](https://docs.opscrew.dev/gcp/) and [Azure](https://docs.opscrew.dev/azure/). Also [your own VPS](https://docs.opscrew.dev/own-server/), [a computer at home](https://docs.opscrew.dev/home-hosting/), [Portainer](https://docs.opscrew.dev/portainer-target/), [Cloudflare](https://docs.opscrew.dev/cloudflare-hosting/), [GitHub Pages](https://docs.opscrew.dev/github-pages/), and [cPanel, Plesk, DirectAdmin or SFTP](https://docs.opscrew.dev/hosting-accounts/) hosting accounts |
-| Deploys with zero downtime | [`kamal-proxy`](https://docs.opscrew.dev/zero-downtime/) behind Caddy, nginx or OpenLiteSpeed switches to a new release only once it passes its health check, after one-off migrations. `npx opscrew rollback` puts the previous image back by digest |
-| Security and hardening | A free secret scanner (`npx opscrew scan`); SSH, firewall and `fail2ban` hardening (`npx opscrew secure`); a [WireGuard private network](https://docs.opscrew.dev/private-network/) that lets you close public SSH; Cloudflare origin protection; SBOM and provenance; an encrypted SOPS recovery copy of your secrets; and credential rotation (`npx opscrew rotate`) |
-| Databases, queues and monitoring | PostgreSQL, MySQL, MariaDB, MongoDB, SQLite, Valkey or Redis, RabbitMQ, NATS, Kafka, background workers and cron jobs, logs with secrets masked (`opscrew logs`), free uptime, TLS and disk alerts, and optional Prometheus, Loki and Grafana or Beszel |
-| AI assistants and MCP | An [MCP server and plugins](https://docs.opscrew.dev/mcp-clients/) for Claude Code, OpenAI Codex, Claude Desktop, Cursor and VS Code (GitHub Copilot), with approval dialogs in the chat, changes bound to their plan hash, and no extra model key |
+| Clouds and other targets | Cloud server providers, built in: [Hetzner](https://docs.opscrew.dev/hetzner/), [DigitalOcean](https://docs.opscrew.dev/digitalocean/), [Contabo](https://docs.opscrew.dev/contabo/), [OVHcloud](https://docs.opscrew.dev/ovhcloud/), [Kamatera](https://docs.opscrew.dev/kamatera/), [Akamai Cloud (Linode)](https://docs.opscrew.dev/linode/), [Vultr](https://docs.opscrew.dev/vultr/), [Scaleway](https://docs.opscrew.dev/scaleway/), [UpCloud](https://docs.opscrew.dev/upcloud/) and [IONOS Cloud](https://docs.opscrew.dev/ionos/). Managed clouds: [AWS](https://docs.opscrew.dev/aws/), [Google Cloud](https://docs.opscrew.dev/gcp/) and [Azure](https://docs.opscrew.dev/azure/). Also [your own VPS](https://docs.opscrew.dev/own-server/), [a computer at home](https://docs.opscrew.dev/home-hosting/), [Portainer](https://docs.opscrew.dev/portainer-target/), [Cloudflare](https://docs.opscrew.dev/cloudflare-hosting/), [GitHub Pages](https://docs.opscrew.dev/github-pages/), and [cPanel, Plesk, DirectAdmin or SFTP](https://docs.opscrew.dev/hosting-accounts/) hosting accounts |
+| Deploys with zero downtime | [`kamal-proxy`](https://docs.opscrew.dev/zero-downtime/) behind Caddy, nginx or OpenLiteSpeed switches to a new release only once it passes its health check, after one-off migrations (and [apps without a web process](https://docs.opscrew.dev/apps-without-web/) run with process health checks). `npx opscrew rollback` puts the previous image back by digest |
+| Security and hardening | A free secret scanner (`npx opscrew scan`); SSH, firewall and `fail2ban` hardening (`npx opscrew secure`); a [WireGuard, Tailscale or Headscale private network](https://docs.opscrew.dev/private-network/) that lets you close public SSH; Cloudflare, Bunny.net, Gcore or Fastly origin protection; SBOM and provenance; an encrypted SOPS recovery copy of your secrets; and credential rotation (`npx opscrew rotate`) |
+| Databases, queues and monitoring | PostgreSQL (with read replicas and standby failover), MySQL, MariaDB, MongoDB, SQLite, Valkey or Redis, RabbitMQ, NATS, Kafka, background workers and cron jobs, logs with secrets masked (`opscrew logs`), free uptime, TLS and disk alerts, and optional Prometheus, Loki and Grafana or Beszel |
+| AI assistants and MCP | An [MCP server and plugins](https://docs.opscrew.dev/mcp-clients/) for Claude Code, OpenAI Codex, Google Antigravity, Claude Desktop, Cursor and VS Code (GitHub Copilot), with approval dialogs in the chat, changes bound to their plan hash, and no extra model key |
 | Your files, your cloud | Everything is a plain file in your repo: `opscrew/plan.yaml`, OpenTofu, Docker Compose, CI/CD workflows and `RUNBOOK.md`. [`npx opscrew retarget --to <provider>`](https://docs.opscrew.dev/retarget/) moves you to another cloud, and if you remove OpsCrew your stack keeps running |
 
 ## How OpsCrew compares
