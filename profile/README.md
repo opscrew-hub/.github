@@ -72,7 +72,7 @@ codex plugin add opscrew@opscrew
 | Plain IaC and CI/CD in your Git repo | Yes (OpenTofu, Docker and CI) | Kept in the panel's database | Config YAML only | Managed by the platform |
 | Deploys with zero downtime | Built in (`kamal-proxy` with Caddy) | Built in | Built in | Built in |
 | Hardening, WireGuard and secret scan | Built in (`scan` and `secure`) | Basic | Manual | Managed |
-| Claude Code, Codex and MCP server | Yes | No | No | Partly |
+| Claude Code, Codex and MCP server | Yes (plugins and an MCP server) | Yes (official MCP servers) | No | Yes (official MCP servers; agent plugins for Vercel and Render) |
 | Lock-in if you stop using it | None | Medium | Low | High |
 
 ## Security by default
