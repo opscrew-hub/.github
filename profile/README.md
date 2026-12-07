@@ -23,7 +23,7 @@ There's no control-plane server to look after, and nothing locks you in. Every c
 https://github.com/user-attachments/assets/bd6fda60-2d52-4cdc-8992-e0de5798e7b8
 
 > [!TIP]
-> Prefer working in a browser? [Create a free account on opscrew.dev](https://opscrew.dev/) to try the OpsCrew dashboard: connect a repository, compare priced cloud architectures and run free security scans, with no credit card.
+> Prefer working in a browser? [Create a free account on opscrew.dev](https://app.opscrew.dev/start?plan=free) to try the OpsCrew dashboard: connect a repository, compare priced cloud architectures and run free security scans, with no credit card.
 
 ## Get started
 
